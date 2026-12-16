@@ -61,3 +61,10 @@ Notesは `../.local/notes/`、参考資料は `../.local/reference/` に移し�
 ## 公式スコア接続テンプレートの追加
 
 ユーザー提供のahc_patch_v4を統合し、[取り込み元とSHA-256](../provenance/official_score_import.json) を記録しました。変換元の指定は [AHC071 A](https://atcoder.jp/contests/ahc071/tasks/ahc071_a) です。問題ページ・公式ツールの本文をブラウズツールで取得できず、配布条件は未確認です。同梱例の形式はローカルAHC070ツールと対応し、指定のAHC071とは異なりました。ローカルAHC070のRust製visと30ケースの採点一致を確認し、参照元とバイナリのSHA-256を記録しています。`examples/official_score/` と `heuristic/official_bridge.hpp`、それらを含む生成物・スニペットへCC0を一括適用していません。原本の配布条件が確認できた時点で必要なライセンス表示を追加する対象として残しています。
+
+## AHC v4
+
+提供された `ahc_v4_phase4` の[取り込み元とSHA-256](../provenance/ahc_v4_import.json) を記録しました。
+`heuristic/v4/`、`templates/common_base.hpp.in`、生成ツール、テスト、解説・コーディング規約と統合版スニペットは公開用ZIPの収録対象です。
+乱数生成器は提供版と一致した既存の `heuristic/rng.hpp` を使用しています。単独配布用JSONは照合のみに使いました。
+提供物の個別の許諾・第三者由来の部分は未確認です。今回の統合でCC0の適用範囲は拡大せず、生成物にも各原本の扱いを引き継ぎます。

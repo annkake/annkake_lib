@@ -91,15 +91,54 @@ public:
 
 // BEGIN GENERATED COMMON
 // 参照URL: https://github.com/annkake/annkake_lib
-// 共通定義の原本: templates/common.hpp.in。変更後は tools/sync_templates.py を実行する。
-const int64_t MOD1 = 1000000007;
-const int64_t MOD2 = 998244353;
-#define eps 1e-9
-#define PI acos(-1)
+// ALGO/AHC共有候補。整数型・比較・出力の方針は別管理。
+using ll = long long;
+using ull = unsigned long long;
+using P = pair<int, int>;
+template<class T> using vc = vector<T>;
+template<class T> using vv = vector<vector<T>>;
+using vl = vc<int>;
+using vvl = vv<int>;
+using vP = vc<P>;
+using ld = long double;
+constexpr int64_t MOD1 = 1000000007, MOD2 = 998244353;
+constexpr int INF = sizeof(int) >= 8 ? static_cast<int>(2'000'000'000'000'000'000LL) : (1 << 30);
+constexpr int64_t INF64 = 1LL << 60;
+
+// 上端は一度だけ評価。rrep: 1..n、drep: n-1..0、dfor: s-1..n。
+#define rep(i, n) for (int i = 0, i##_end = static_cast<int>(n); i < i##_end; ++i)
+#define rrep(i, n) for (int i = 0, i##_end = static_cast<int>(n); i < i##_end && (++i, true); )
+#define drep(i, n) for (int i = max(0, static_cast<int>(n)); i > 0 && (--i, true); )
+#define nfor(i, s, n) for (int i = (s), i##_end = (n); i < i##_end; ++i)
+#define dfor(i, s, n) for (int i = (s), i##_end = (n); i > i##_end && (--i, true); )
 #define all(v) (v).begin(), (v).end()
 #define rall(v) (v).rbegin(), (v).rend()
 #define fi first
 #define se second
+#define pb push_back
+#define eb emplace_back
+#define eps 1e-9
+#define PI acos(-1)
+#define popcount(x) __builtin_popcountll(static_cast<ull>(x))
+#define fix(n) (cout << fixed << setprecision(n))
+#define YES (cout << "Yes\n")
+#define NO (cout << "No\n")
+#define YN { cout << "Yes\n"; } else { cout << "No\n"; } // if (ok) YN;
+#define dame (cout << "-1\n")
+
+constexpr string_view DIR = "DRUL";
+constexpr array<int, 4> di{1, 0, -1, 0}, dj{0, 1, 0, -1};
+inline bool out_grid(int i, int j, int h, int w) {
+    return i < 0 || i >= h || j < 0 || j >= w;
+}
+
+template<class T> using pq_min = priority_queue<T, vector<T>, greater<T>>;
+template<class T> using pq_max = priority_queue<T, vector<T>>;
+template<class T> using set_asc = set<T>;
+template<class T> using set_desc = set<T, greater<T>>;
+#define floor_div(a, b) template_detail::divide((a), (b), false)
+#define ceil_div(a, b) template_detail::divide((a), (b), true)
+// ALGO・ICPC・AHC v3 用の追加定義。原本は templates/common.hpp.in。
 #ifdef LOCAL
 #define endl "\n"
 // main 内で sync_with_stdio(false) の後に生成する。
@@ -126,12 +165,6 @@ public:
     LocalOutput& operator=(const LocalOutput&) = delete;
 };
 #endif
-
-
-template <typename T>
-using vc = vector<T>; // prioriy_queueに必要なのでここにこれ書いてます
-template <typename T>
-using vv = vc<vc<T>>;
 
 // 異なる整数型はテンプレートの int にそろえて比較する。
 template<class A, class B>
@@ -165,10 +198,6 @@ template<class T> requires (!is_integral_v<T>)
 bool chmax(T& x, const T& y) { if (x < y) { x = y; return true; } return false; }
 template<class T> requires (!is_integral_v<T>)
 bool chmin(T& x, const T& y) { if (y < x) { x = y; return true; } return false; }
-
-constexpr int INF = sizeof(int) >= 8 ? static_cast<int>(2'000'000'000'000'000'000LL) : (1 << 30);
-constexpr int64_t INF64 = (1LL << 60);
-using ull = unsigned long long;
 
 template <class T>
 istream &operator>>(istream &s, vector<T> &v)
@@ -246,17 +275,6 @@ template<class T> void print_debug(const T& x,ostream& os=cerr){debug_print_valu
 #define AHC_DEBUG(enabled, expr) do {} while (0)
 #endif
 
-
-// 境界は一度だけ評価。逆順は比較後に減算し、最小値でのアンダーフローを防ぐ。
-#define rep(i, n) for (int i = 0, i##_end = (n); i < i##_end; ++i)
-#define rrep(i, n) for (int i = 0, i##_end = (n); i < i##_end && (++i, true); )
-#define drep(i, n) for (int i = max<int>(0, (n)); i > 0 && (--i, true); )
-#define nfor(i, s, n) for (int i = (s), i##_end = (n); i < i##_end; ++i)
-#define dfor(i, s, n) for (int i = (s), i##_end = (n); i > i##_end && (--i, true); )
-// 64bit対応（__builtin_popcount は32bitで切り捨てるため popcountll を使用）。
-#define popcount(x) __builtin_popcountll(static_cast<unsigned long long>(x))
-#define fix(n) (cout << fixed << setprecision(n))
-
 namespace template_detail {
 inline int divide(int a, int b, bool upward) {
     if (b == 0) throw domain_error("division by zero");
@@ -270,18 +288,9 @@ inline int divide(int a, int b, bool upward) {
     return q;
 }
 }
-#define floor_div(a, b) template_detail::divide((a), (b), false)
-#define ceil_div(a, b) template_detail::divide((a), (b), true)
-// max/min は top() が返す値を表す。
-template<class T> using pq_max = priority_queue<T, vector<T>>;
-template<class T> using pq_min = priority_queue<T, vector<T>, greater<T>>;
 
-using ld = long double;
 using bl = bool;
 // ICPC用の自前mintは共通定義の前で定義する。
-
-using vl = vc<int>;
-using vvl = vv<int>;
 using vvvl = vv<vl>;
 using vvvvl = vv<vvl>;
 using vs = vc<string>;
@@ -292,35 +301,11 @@ using vvvb = vv<vb>;
 using vld = vc<ld>;
 using vvld = vv<ld>;
 using vvvld = vv<vld>;
-using P = pair<int, int>;
-using vP = vc<P>;
 using vvP = vc<vP>;
 using vvvP = vv<vP>;
 using vmint = vc<mint>;
 using vvmint = vv<mint>;
 using vvvmint = vv<vmint>;
-
-#define pb push_back
-#define eb emplace_back
-
-#define YES (cout << "Yes\n")
-#define NO (cout << "No\n")
-#define YN                     \
-    {                          \
-        cout << "Yes\n"; \
-    }                          \
-    else                       \
-    {                          \
-        cout << "No\n";  \
-    } // if(a==b)YN;
-#define dame (cout << "-1\n")
-
-constexpr string_view DIR = "DRUL";
-constexpr array<int, 4> di{1, 0, -1, 0}, dj{0, 1, 0, -1};
-
-inline bool out_grid(int i, int j, int h, int w) {
-    return i < 0 || i >= h || j < 0 || j >= w;
-}
 // END GENERATED COMMON
 
 bool solve()
@@ -347,11 +332,12 @@ signed main()
 // 更新: python3 tools/sync_snippets.py
 // 関数・クラス定義はsolve/mainの外へ展開する。依存prefixは先に各1回だけ挿入。
 // ライブラリ用はincludeなし。テンプレートの<bits/stdc++.h>を前提とする。
-// 通常は一覧の先頭prefixを使う。括弧内は旧prefixの別名。
+// 通常は一覧の先頭prefixを使う。括弧内は別名。
 // atcoder (ma, m)                : AtCoder用テンプレート（ACL使用）
 // icpc (ICPC)                    : ICPC用テンプレート（ACL不要）
-// ahc (mahc)                     : AHC用の単一ファイルテンプレート
-// ahc_official                   : 公式スコア接続の単一ファイル例（case Bの入出力は問題ごとに変更）
+// ahc (mahc, ahc_v4)             : AHC v4（Timer・RNG内蔵）
+// ahc_v3                         : AHC v3（従来の単一ファイル版）
+// ahc_official                   : AHC v3の公式スコア接続例（case Bの入出力は問題ごとに変更）
 // bit                            : 0始まりのFenwick木による加算と区間和。
 // lazy_segtree                   : 遅延評価セグメント木と加算/代入×和/最小値の4構成。
 // segtree (seg)                  : 一点更新・区間最小値の反復型セグメント木。
@@ -385,6 +371,15 @@ signed main()
 // trie (Trie)                    : 小文字英字のTrieと共有接頭辞長の検索。
 // compress (Compress)            : 任意の比較可能な値の座標圧縮。
 // rle (runlength)                : 文字列のランレングス符号化と復元。
-// ahc_official_bridge            : 公式スコアと最良解の接続（AHCテンプレート共通部が必要）
+// ahc_official_bridge            : 公式スコアと最良解の接続（ahc_v3の共通部が必要）
 // rng (RNG)                      : AHCの乱数生成器（単独版・intのlong long置換に対応）
+// ahc_best                       : 最良完成解の保持（任意）
+// ahc_timer                      : 単独Timer（v4本体には内蔵済み）
+// ahc_hash                       : SplitMix64と差分hash
+// ahc_topk                       : 上位K候補の覚書
+// ahc_beam                       : コピー遅延型ビームの覚書 / 先に: ahc_hash
+// ahc_playout                    : 貪欲プレイアウトの覚書 / 先に: ahc_topk
+// ahc_multistart                 : 多スタートの覚書
+// ahc_sa                         : 焼きなまし・差分更新・undoの覚書
+// ahc_debug                      : 詳細デバッグ（v4のdebug定義直後、LOCALのみ）
 // END GENERATED SNIPPET INDEX

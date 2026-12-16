@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """snippet構文の復元・prefix重複・依存・展開後のC++を検証する。"""
-import importlib.util
 import json
 from pathlib import Path
 import re
@@ -10,9 +9,8 @@ import tempfile
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('sync_snippets', ROOT / 'tools/sync_snippets.py')
-builder = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(builder)
+sys.path.insert(0, str(ROOT / 'tools'))
+import sync_snippets as builder
 
 
 def decode(line):
@@ -23,6 +21,21 @@ def main():
     subprocess.run(['python3', str(ROOT / 'tools/sync_snippets.py'), '--check'], check=True)
     snippets = json.loads((ROOT / 'snippets/cpp.code-snippets').read_text())
     items = builder.entries()
+    assert len(items) == len(snippets)
+    assert snippets['base']['prefix'] == ['ahc', 'mahc', 'ahc_v4']
+    assert snippets['submit']['prefix'] == 'ahc_v3'
+    assert 'ahc_v3' in snippets['official_bridge']['description']
+    for name in ['timer', 'best', 'hash', 'topk', 'beam', 'playout', 'multistart', 'sa', 'debug']:
+        assert snippets[name]['prefix'] == 'ahc_' + name
+    for name, dep in [('beam', 'ahc_hash'), ('playout', 'ahc_topk')]:
+        assert '先に: ' + dep in snippets[name]['description']
+    for path, prefix in [('other/hash.hpp', 'new_hash'), ('other/new.hpp', 'AHC_HASH')]:
+        try:
+            builder.validate_entries(items + [(path, [prefix], '', [])])
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f'duplicate stem or prefix accepted: {path}, {prefix}')
     prefixes = {}
     sources = {}
     for path, names, _, dependencies in items:
@@ -35,10 +48,15 @@ def main():
         source = '\n'.join(decode(line) for line in entry['body']) + '\n'
         expected = (ROOT / path).read_text()
         if path.endswith('.hpp'):
-            expected = builder.library_source(expected, dependencies)
+            if path.startswith('heuristic/v4/'):
+                expected = builder.strip_header(expected)
+            else:
+                expected = builder.library_source(expected, dependencies)
             assert not re.search(r'^\s*#\s*include\b', source, re.M), path
         assert source == expected, path
         sources[path] = (source, dependencies)
+    for path, _, _ in builder.TEMPLATES:
+        assert (builder.BEGIN in sources[path][0]) == (path != builder.V4_BASE)
     for text in [r'cout << "\n";', 'a\\', '${x} and $0', '}']:
         assert decode(builder.encode_line(text)) == text
     with tempfile.TemporaryDirectory() as directory:
@@ -77,6 +95,9 @@ def main():
             source.write_text(combined)
             for flags in [[], ['-DLOCAL']]:
                 subprocess.run(['g++', '-std=c++20', *flags, '-fsyntax-only', str(source)], check=True)
+    # v4の覚書は問題固有の定義を補い、統合版JSONから展開して実行する。
+    for phase in (1, 2, 3):
+        subprocess.run([sys.executable, str(ROOT / f'tests/test_ahc_v4_phase{phase}.py')], check=True)
     print(f'{len(snippets)} C++ snippets: round-trip, prefixes, dependencies and expanded code passed')
 
 

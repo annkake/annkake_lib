@@ -56,6 +56,10 @@ def main():
         assert not any('lazy_segtree.md' in name for name in names)
         assert {'heuristic/official_bridge.hpp','heuristic/official_submit.cpp',
                 'examples/official_score/main_case_b.cpp','docs/official_score.md'} <= names
+        assert {'heuristic/v4/base.cpp', 'heuristic/v4/base.cpp.in', 'templates/common_base.hpp.in',
+                'tools/render_ahc_v4.py', 'docs/ahc_coding_rules.md', 'provenance/ahc_v4_import.json',
+                'tests/ahc_v4_cases.py', 'snippets/cpp.code-snippets'} <= names
+        assert not {'snippets/ahc_v4.code-snippets', 'CODEX_INSTRUCTIONS.md'} & names
         with zipfile.ZipFile(output) as archive:
             assert set(archive.namelist()) == names | {'release-manifest.json'}
             assert archive.testzip() is None

@@ -1,0 +1,48 @@
+// 参照URL: https://github.com/annkake/annkake_lib
+// ALGO/AHC共有候補。整数型・比較・出力の方針は別管理。
+using ll = long long;
+using ull = unsigned long long;
+using P = pair<int, int>;
+template<class T> using vc = vector<T>;
+template<class T> using vv = vector<vector<T>>;
+using vl = vc<int>;
+using vvl = vv<int>;
+using vP = vc<P>;
+using ld = long double;
+constexpr ll MOD1 = 1000000007, MOD2 = 998244353;
+constexpr int INF = sizeof(int) >= 8 ? static_cast<int>(2'000'000'000'000'000'000LL) : (1 << 30);
+constexpr ll INF64 = 1LL << 60;
+
+// 上端は一度だけ評価。rrep: 1..n、drep: n-1..0、dfor: s-1..n。
+#define rep(i, n) for (int i = 0, i##_end = static_cast<int>(n); i < i##_end; ++i)
+#define rrep(i, n) for (int i = 0, i##_end = static_cast<int>(n); i < i##_end && (++i, true); )
+#define drep(i, n) for (int i = max(0, static_cast<int>(n)); i > 0 && (--i, true); )
+#define nfor(i, s, n) for (int i = (s), i##_end = (n); i < i##_end; ++i)
+#define dfor(i, s, n) for (int i = (s), i##_end = (n); i > i##_end && (--i, true); )
+#define all(v) (v).begin(), (v).end()
+#define rall(v) (v).rbegin(), (v).rend()
+#define fi first
+#define se second
+#define pb push_back
+#define eb emplace_back
+#define eps 1e-9
+#define PI acos(-1)
+#define popcount(x) __builtin_popcountll(static_cast<ull>(x))
+#define fix(n) (cout << fixed << setprecision(n))
+#define YES (cout << "Yes\n")
+#define NO (cout << "No\n")
+#define YN { cout << "Yes\n"; } else { cout << "No\n"; } // if (ok) YN;
+#define dame (cout << "-1\n")
+
+constexpr string_view DIR = "DRUL";
+constexpr array<int, 4> di{1, 0, -1, 0}, dj{0, 1, 0, -1};
+inline bool out_grid(int i, int j, int h, int w) {
+    return i < 0 || i >= h || j < 0 || j >= w;
+}
+
+template<class T> using pq_min = priority_queue<T, vector<T>, greater<T>>;
+template<class T> using pq_max = priority_queue<T, vector<T>>;
+template<class T> using set_asc = set<T>;
+template<class T> using set_desc = set<T, greater<T>>;
+#define floor_div(a, b) template_detail::divide((a), (b), false)
+#define ceil_div(a, b) template_detail::divide((a), (b), true)
