@@ -14,15 +14,54 @@ using namespace atcoder;
 
 // BEGIN GENERATED COMMON
 // 参照URL: https://github.com/annkake/annkake_lib
-// 共通定義の原本: templates/common.hpp.in。変更後は tools/sync_templates.py を実行する。
-const int64_t MOD1 = 1000000007;
-const int64_t MOD2 = 998244353;
-#define eps 1e-9
-#define PI acos(-1)
+// ALGO/AHC共有候補。整数型・比較・出力の方針は別管理。
+using ll = long long;
+using ull = unsigned long long;
+using P = pair<int, int>;
+template<class T> using vc = vector<T>;
+template<class T> using vv = vector<vector<T>>;
+using vl = vc<int>;
+using vvl = vv<int>;
+using vP = vc<P>;
+using ld = long double;
+constexpr int64_t MOD1 = 1000000007, MOD2 = 998244353;
+constexpr int INF = sizeof(int) >= 8 ? static_cast<int>(2'000'000'000'000'000'000LL) : (1 << 30);
+constexpr int64_t INF64 = 1LL << 60;
+
+// 上端は一度だけ評価。rrep: 1..n、drep: n-1..0、dfor: s-1..n。
+#define rep(i, n) for (int i = 0, i##_end = static_cast<int>(n); i < i##_end; ++i)
+#define rrep(i, n) for (int i = 0, i##_end = static_cast<int>(n); i < i##_end && (++i, true); )
+#define drep(i, n) for (int i = max(0, static_cast<int>(n)); i > 0 && (--i, true); )
+#define nfor(i, s, n) for (int i = (s), i##_end = (n); i < i##_end; ++i)
+#define dfor(i, s, n) for (int i = (s), i##_end = (n); i > i##_end && (--i, true); )
 #define all(v) (v).begin(), (v).end()
 #define rall(v) (v).rbegin(), (v).rend()
 #define fi first
 #define se second
+#define pb push_back
+#define eb emplace_back
+#define eps 1e-9
+#define PI acos(-1)
+#define popcount(x) __builtin_popcountll(static_cast<ull>(x))
+#define fix(n) (cout << fixed << setprecision(n))
+#define YES (cout << "Yes\n")
+#define NO (cout << "No\n")
+#define YN { cout << "Yes\n"; } else { cout << "No\n"; } // if (ok) YN;
+#define dame (cout << "-1\n")
+
+constexpr string_view DIR = "DRUL";
+constexpr array<int, 4> di{1, 0, -1, 0}, dj{0, 1, 0, -1};
+inline bool out_grid(int i, int j, int h, int w) {
+    return i < 0 || i >= h || j < 0 || j >= w;
+}
+
+template<class T> using pq_min = priority_queue<T, vector<T>, greater<T>>;
+template<class T> using pq_max = priority_queue<T, vector<T>>;
+template<class T> using set_asc = set<T>;
+template<class T> using set_desc = set<T, greater<T>>;
+#define floor_div(a, b) template_detail::divide((a), (b), false)
+#define ceil_div(a, b) template_detail::divide((a), (b), true)
+// ALGO・ICPC・AHC v3 用の追加定義。原本は templates/common.hpp.in。
 #ifdef LOCAL
 #define endl "\n"
 // main 内で sync_with_stdio(false) の後に生成する。
@@ -49,12 +88,6 @@ public:
     LocalOutput& operator=(const LocalOutput&) = delete;
 };
 #endif
-
-
-template <typename T>
-using vc = vector<T>; // prioriy_queueに必要なのでここにこれ書いてます
-template <typename T>
-using vv = vc<vc<T>>;
 
 // 異なる整数型はテンプレートの int にそろえて比較する。
 template<class A, class B>
@@ -88,10 +121,6 @@ template<class T> requires (!is_integral_v<T>)
 bool chmax(T& x, const T& y) { if (x < y) { x = y; return true; } return false; }
 template<class T> requires (!is_integral_v<T>)
 bool chmin(T& x, const T& y) { if (y < x) { x = y; return true; } return false; }
-
-constexpr int INF = sizeof(int) >= 8 ? static_cast<int>(2'000'000'000'000'000'000LL) : (1 << 30);
-constexpr int64_t INF64 = (1LL << 60);
-using ull = unsigned long long;
 
 template <class T>
 istream &operator>>(istream &s, vector<T> &v)
@@ -169,17 +198,6 @@ template<class T> void print_debug(const T& x,ostream& os=cerr){debug_print_valu
 #define AHC_DEBUG(enabled, expr) do {} while (0)
 #endif
 
-
-// 境界は一度だけ評価。逆順は比較後に減算し、最小値でのアンダーフローを防ぐ。
-#define rep(i, n) for (int i = 0, i##_end = (n); i < i##_end; ++i)
-#define rrep(i, n) for (int i = 0, i##_end = (n); i < i##_end && (++i, true); )
-#define drep(i, n) for (int i = max<int>(0, (n)); i > 0 && (--i, true); )
-#define nfor(i, s, n) for (int i = (s), i##_end = (n); i < i##_end; ++i)
-#define dfor(i, s, n) for (int i = (s), i##_end = (n); i > i##_end && (--i, true); )
-// 64bit対応（__builtin_popcount は32bitで切り捨てるため popcountll を使用）。
-#define popcount(x) __builtin_popcountll(static_cast<unsigned long long>(x))
-#define fix(n) (cout << fixed << setprecision(n))
-
 namespace template_detail {
 inline int divide(int a, int b, bool upward) {
     if (b == 0) throw domain_error("division by zero");
@@ -193,20 +211,11 @@ inline int divide(int a, int b, bool upward) {
     return q;
 }
 }
-#define floor_div(a, b) template_detail::divide((a), (b), false)
-#define ceil_div(a, b) template_detail::divide((a), (b), true)
-// max/min は top() が返す値を表す。
-template<class T> using pq_max = priority_queue<T, vector<T>>;
-template<class T> using pq_min = priority_queue<T, vector<T>, greater<T>>;
 
-using ld = long double;
 using bl = bool;
 #if __has_include(<atcoder/all>)
 using mint = atcoder::modint998244353;
 #endif
-
-using vl = vc<int>;
-using vvl = vv<int>;
 using vvvl = vv<vl>;
 using vvvvl = vv<vvl>;
 using vs = vc<string>;
@@ -217,8 +226,6 @@ using vvvb = vv<vb>;
 using vld = vc<ld>;
 using vvld = vv<ld>;
 using vvvld = vv<vld>;
-using P = pair<int, int>;
-using vP = vc<P>;
 using vvP = vc<vP>;
 using vvvP = vv<vP>;
 #if __has_include(<atcoder/all>)
@@ -226,28 +233,6 @@ using vmint = vc<mint>;
 using vvmint = vv<mint>;
 using vvvmint = vv<vmint>;
 #endif
-
-#define pb push_back
-#define eb emplace_back
-
-#define YES (cout << "Yes\n")
-#define NO (cout << "No\n")
-#define YN                     \
-    {                          \
-        cout << "Yes\n"; \
-    }                          \
-    else                       \
-    {                          \
-        cout << "No\n";  \
-    } // if(a==b)YN;
-#define dame (cout << "-1\n")
-
-constexpr string_view DIR = "DRUL";
-constexpr array<int, 4> di{1, 0, -1, 0}, dj{0, 1, 0, -1};
-
-inline bool out_grid(int i, int j, int h, int w) {
-    return i < 0 || i >= h || j < 0 || j >= w;
-}
 // END GENERATED COMMON
 
 namespace ahc {

@@ -1,0 +1,74 @@
+// 参照URL: https://github.com/annkake/annkake_lib
+// AHC v4: 実装の覚書。必要なスニペットを追加・編集する。
+#include <bits/stdc++.h>
+using namespace std;
+
+// BEGIN GENERATED COMMON BASE
+// END GENERATED COMMON BASE
+
+static_assert(sizeof(int) == 4); // AHCではintを64bit化しない
+
+// 符号付き整数の切り下げ・切り上げ（64bitまで）。
+namespace template_detail {
+inline ll divide(ll a, ll b, bool upward) {
+    if (b == 0) throw domain_error("division by zero");
+    if (a == LLONG_MIN && b == -1) throw overflow_error("integer division overflow");
+    ll q = a / b, r = a % b;
+    if (r != 0) q += upward ? ((r > 0) == (b > 0)) : -((r > 0) != (b > 0));
+    return q;
+}
+}
+
+template<class T> bool chmin(T& x, const T& y) {
+    if (y < x) { x = y; return true; }
+    return false;
+}
+template<class T> bool chmax(T& x, const T& y) {
+    if (x < y) { x = y; return true; }
+    return false;
+}
+
+// ostreamで表示できる値だけ。LOCALでもstdoutは解答専用。
+#ifdef LOCAL
+#define debug(x) do { cerr << #x << " = " << (x) << '\n'; } while (false)
+#define AHC_DEBUG(enabled, x) do { if (enabled) debug(x); } while (false)
+#else
+#define debug(x) do {} while (false)
+#define AHC_DEBUG(enabled, x) do {} while (false)
+#endif
+
+// BEGIN GENERATED TIMER
+// END GENERATED TIMER
+// BEGIN GENERATED RNG
+// END GENERATED RNG
+
+constexpr double TIME_LIMIT = 1.9; // 問題に合わせて変更する
+Timer timer;
+RNG rng;
+
+// 入力・不変の前計算
+void input() {}
+void preprocess() {}
+
+// 問題に合わせて変更（例: vector<int>, vector<Edge>）
+using Answer = vector<P>;
+
+// 覚書: initial_solution / calc_score / greedy / output を実装する。
+// eval・gain・scoreは最大化、costは最小化。合法な完成解で比較する。
+void solve() {
+    // Answer best = initial_solution();
+    // ll best_score = calc_score(best);
+    // Answer ans = greedy(); // beam_search(), greedy_playout(), SAなど
+    // if (chmax(best_score, calc_score(ans))) best = move(ans);
+    // output(best);
+    // cost最小化なら calc_cost と chmin に置き換える。
+}
+
+int main() {
+    timer.reset();
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    input();
+    preprocess();
+    solve();
+}

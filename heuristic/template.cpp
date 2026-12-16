@@ -219,11 +219,12 @@ int main(){
 // 更新: python3 tools/sync_snippets.py
 // 関数・クラス定義はsolve/mainの外へ展開する。依存prefixは先に各1回だけ挿入。
 // ライブラリ用はincludeなし。テンプレートの<bits/stdc++.h>を前提とする。
-// 通常は一覧の先頭prefixを使う。括弧内は旧prefixの別名。
+// 通常は一覧の先頭prefixを使う。括弧内は別名。
 // atcoder (ma, m)                : AtCoder用テンプレート（ACL使用）
 // icpc (ICPC)                    : ICPC用テンプレート（ACL不要）
-// ahc (mahc)                     : AHC用の単一ファイルテンプレート
-// ahc_official                   : 公式スコア接続の単一ファイル例（case Bの入出力は問題ごとに変更）
+// ahc (mahc, ahc_v4)             : AHC v4（Timer・RNG内蔵）
+// ahc_v3                         : AHC v3（従来の単一ファイル版）
+// ahc_official                   : AHC v3の公式スコア接続例（case Bの入出力は問題ごとに変更）
 // bit                            : 0始まりのFenwick木による加算と区間和。
 // lazy_segtree                   : 遅延評価セグメント木と加算/代入×和/最小値の4構成。
 // segtree (seg)                  : 一点更新・区間最小値の反復型セグメント木。
@@ -257,6 +258,15 @@ int main(){
 // trie (Trie)                    : 小文字英字のTrieと共有接頭辞長の検索。
 // compress (Compress)            : 任意の比較可能な値の座標圧縮。
 // rle (runlength)                : 文字列のランレングス符号化と復元。
-// ahc_official_bridge            : 公式スコアと最良解の接続（AHCテンプレート共通部が必要）
+// ahc_official_bridge            : 公式スコアと最良解の接続（ahc_v3の共通部が必要）
 // rng (RNG)                      : AHCの乱数生成器（単独版・intのlong long置換に対応）
+// ahc_best                       : 最良完成解の保持（任意）
+// ahc_timer                      : 単独Timer（v4本体には内蔵済み）
+// ahc_hash                       : SplitMix64と差分hash
+// ahc_topk                       : 上位K候補の覚書
+// ahc_beam                       : コピー遅延型ビームの覚書 / 先に: ahc_hash
+// ahc_playout                    : 貪欲プレイアウトの覚書 / 先に: ahc_topk
+// ahc_multistart                 : 多スタートの覚書
+// ahc_sa                         : 焼きなまし・差分更新・undoの覚書
+// ahc_debug                      : 詳細デバッグ（v4のdebug定義直後、LOCALのみ）
 // END GENERATED SNIPPET INDEX

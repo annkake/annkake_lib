@@ -35,10 +35,19 @@ signed main() {
     // 整数幅はALGOが64bit、AHCが32bitのまま。
 #ifdef int
     static_assert(sizeof(int) == 8);
+    static_assert(is_same_v<vvvmint::value_type, vvmint>);
+    vmint mods{mint(2) * mint(3)};
+    assert(mods[0].val() == 6);
+    int big = 5'000'000'000LL;
+    assert(max(native, big) == big && min(big, native) == native);
+    assert(chmin(big, native) && big == native);
 #else
     static_assert(sizeof(int) == 4);
 #endif
+    static_assert(is_same_v<decltype(INF64), const int64_t>);
+    static_assert(is_same_v<decltype(MOD1), const int64_t>);
     static_assert(is_same_v<vl::value_type, int>);
+    static_assert(is_same_v<P::first_type, int>);
     assert(DIR == "DRUL" && di[0] == 1 && dj[3] == -1);
     assert(!out_grid(0, 0, 1, 1) && out_grid(-1, 0, 1, 1));
     for (int a : {numeric_limits<int>::min(), static_cast<int>(-10), static_cast<int>(-1), static_cast<int>(0), static_cast<int>(1), static_cast<int>(10), numeric_limits<int>::max()}) {
@@ -99,9 +108,14 @@ def main():
     subprocess.run(['python3', str(ROOT / 'tools/sync_templates.py'), '--check'], check=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        for template in ['templates/icpc.cpp', 'heuristic/template.cpp']:
+        templates = ['templates/icpc.cpp', 'heuristic/template.cpp']
+        if subprocess.run(['g++', '-std=c++20', '-x', 'c++', '-fsyntax-only', '-'],
+                          input='#include <atcoder/all>\n', text=True, capture_output=True).returncode == 0:
+            templates.append('templates/atcoder.cpp')
+        for template in templates:
             source = tmp / 'check.cpp'
-            source.write_text(f'#define main template_main\n#include "{ROOT / template}"\n' + BODY)
+            width = 8 if template.startswith('templates/') else 4
+            source.write_text(f'#define main template_main\n#include "{ROOT / template}"\nstatic_assert(sizeof(int) == {width});\n' + BODY)
             for flags in [[], ['-DONLINE_JUDGE'], ['-DLOCAL'], ['-DLOCAL', '-DONLINE_JUDGE']]:
                 binary = tmp / 'check'
                 subprocess.run(['g++', '-std=c++20', '-fsanitize=undefined', '-fno-sanitize-recover=all', *flags,
@@ -117,7 +131,7 @@ def main():
         core = (ROOT / 'heuristic/core.hpp').read_text().replace('#pragma once\n', '', 1)
         template = (ROOT / 'heuristic/template.cpp').read_text().replace('#include "core.hpp"', '')
         assert (ROOT / 'heuristic/submit.cpp').read_text() == core + '\n' + template
-    print('テンプレート検証成功（8構成・提出版の同期）')
+    print(f'テンプレート検証成功（{4 * len(templates)}構成・提出版の同期）')
 
 
 if __name__ == '__main__':

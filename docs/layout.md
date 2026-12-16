@@ -12,7 +12,7 @@
 | `ALGO/Technic/` | `algo/technique/` |
 | `ALGO/templete/atcoder.cpp` | `templates/atcoder.cpp` |
 | `ALGO/templete/ICPC.cpp` | `templates/icpc.cpp` |
-| `tools/template_common.hpp.in` | `templates/common.hpp.in` |
+| `tools/template_common.hpp.in` | `templates/common_base.hpp.in` と `templates/common.hpp.in` |
 | `Heuristic/v3/ahc_core_v3.hpp` | `heuristic/core.hpp` |
 | `Heuristic/v3/ahc_template_v3.cpp` | `heuristic/template.cpp` |
 | `Heuristic/v3/ahc_submit_v3.cpp` | `heuristic/submit.cpp` |

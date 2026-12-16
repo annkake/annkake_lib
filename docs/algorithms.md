@@ -87,7 +87,7 @@ auto original = rle_decode(runs);
 python3 tests/test_algo.py
 ```
 
-全ヘッダーの単独コンパイル・使用例の実行・ランダム比較・32/64bit境界テストを行います。スニペットは [cpp.code-snippets](../snippets/cpp.code-snippets)、prefix一覧は各テンプレート末尾です。[導入・生成方法](../README.md#cスニペット) を参照してください。
+全ヘッダーの単独コンパイル・使用例の実行・ランダム比較・32/64bit境界テストを行います。スニペットは [cpp.code-snippets](../snippets/cpp.code-snippets)、prefix一覧はAtCoder・ICPC・AHC v3のテンプレート末尾です。[導入・生成方法](../README.md#cスニペット) を参照してください。
 
 ## 公開条件
 

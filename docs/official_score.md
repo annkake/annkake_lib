@@ -58,9 +58,9 @@ python3 tools/sync_snippets.py
 ## スニペット
 
 - `ahc_official`: 公式スコア接続の単一ファイル例を展開する。新しいファイルで使い、case Bの問題固有部分を変更する。
-- `ahc_official_bridge`: `ScoreResult` と `OfficialRecorder` だけを展開する。既存の `ahc` テンプレートへ追加する場合に使う。AHC共通部（Goal・BestOutput）が定義済みである必要がある。
+- `ahc_official_bridge`: `ScoreResult` と `OfficialRecorder` だけを展開する。`ahc_v3` テンプレートへ追加する場合に使う。AHC共通部（Goal・BestOutput）が定義済みである必要がある。
 
-`ahc_official_bridge` にincludeはありません。通常のALGO/ICPCテンプレートだけではGoalとBestOutputが定義されないため、AHC用テンプレートと組み合わせます。`ahc_official` は共通部とbridgeを既に含むので、同じ定義を追加で展開しないでください。
+`ahc_official_bridge` にincludeはありません。v3のGoalとBestOutputに依存するため、`ahc` / `mahc` / `ahc_v4` では使えません。`ahc_official` は共通部とbridgeを既に含むので、同じ定義を追加で展開しないでください。
 
 ## 検証・出典
 

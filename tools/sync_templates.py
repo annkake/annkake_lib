@@ -7,6 +7,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from make_submit import bundle
+import render_ahc_v4
 
 ROOT = Path(__file__).resolve().parents[1]
 BEGIN = '// BEGIN GENERATED COMMON\n'
@@ -31,7 +32,11 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     template = (ROOT / 'templates/common.hpp.in').read_text()
-    updates = {}
+    common = (ROOT / 'templates/common_base.hpp.in').read_text().rstrip()
+    # 既存の MOD1・MOD2・INF64 は int64_t。ll と異なる環境でも型を維持する。
+    common = re.sub(r'^constexpr ll (?=MOD1\b|MOD2\b|INF64\b)', 'constexpr int64_t ', common, flags=re.M)
+    template = template.replace('@COMMON_BASE@', common)
+    updates = {ROOT / 'heuristic/v4/base.cpp': render_ahc_v4.render_base()}
     for name, kind in [('templates/atcoder.cpp', 'ALGO'),
                        ('templates/icpc.cpp', 'ICPC'),
                        ('heuristic/core.hpp', 'AHC')]:

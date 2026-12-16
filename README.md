@@ -28,7 +28,9 @@ dist/                 生成した公開用ZIP（Git対象外）
 
 - [アルゴリズム一覧とAPI](docs/algorithms.md)
 - [テンプレートとローカル実行](docs/templates.md)
-- [AHCの使い方](docs/heuristic.md)
+- AHC v4 の[基本テンプレート](docs/ahc_v4_phase1.md)・[探索](docs/ahc_v4_phase2.md)・[焼きなましと詳細debug](docs/ahc_v4_phase3.md)
+- [AHCコーディング規約](docs/ahc_coding_rules.md)
+- [AHC v3の使い方](docs/heuristic.md)
 - [公式スコア関数の取り込み](docs/official_score.md)
 - [桁DPのtransitionとbase](docs/digit_dp.md)
 - [ディレクトリ構成と旧パスとの対応](docs/layout.md)
@@ -37,7 +39,7 @@ dist/                 生成した公開用ZIP（Git対象外）
 
 ## 利用
 
-以下のコマンドは `kyopro/lib/annkake_lib` をカレントディレクトリとして実行します。公開用ZIPを展開した場合は展開先が同じルートになります。
+以下のコマンドはリポジトリのルートで実行します。公開用ZIPを展開した場合は展開先が同じルートになります。
 
 ```cpp
 #include "algo/graph/dsu.hpp"
@@ -48,34 +50,45 @@ dsu.unite(0,2);
 auto next = calc_next("abac");
 ```
 
-AtCoder用は `templates/atcoder.cpp`、ICPC用は `templates/icpc.cpp`、AHCの単一ファイル版は `heuristic/submit.cpp` を使用します。
+AtCoder用は `templates/atcoder.cpp`、ICPC用は `templates/icpc.cpp`、AHC v4は `heuristic/v4/base.cpp` を使用します。従来のv3は `heuristic/submit.cpp` に残しています。
 
 ## C++スニペット
 
 `snippets/cpp.code-snippets` をVS Codeのユーザースニペット用フォルダー、または公開先プロジェクトの `.vscode/` にコピーしてください。C++の `cpp.json` に内容をコピーすることもできます。
 
-- テンプレート: `atcoder`（別名 `ma` / `m`）、`icpc`（`ICPC`）、`ahc`（`mahc`）。
-- 公式評価接続: `ahc_official`（全体例）、`ahc_official_bridge`（既存AHCテンプレートへの追加）。
+- `atcoder`（`ma` / `m`）と `icpc`（`ICPC`）は64bitのint・混在整数比較・LOCAL時のLocalOutputを使います。
+- `ahc` / `mahc` / `ahc_v4` は軽量なv4です。intは32bit、chmin/chmaxは同一型で使い、LOCALでも解答はstdoutに出します。
+- v4の最良解は `chmax` / `chmin` と `move` で保存します。`ahc_best` は任意です。TimerとRNGは内蔵済みなので `ahc_timer` と `rng` は別のコードで単独利用するときだけ展開します。
+- v4の探索は問題固有の型・関数を補って使います。`ahc_beam` の前に `ahc_hash`、`ahc_playout` の前に `ahc_topk` を展開します。`ahc_multistart`、`ahc_sa` も必要に応じて追加できます。検査例は各探索内にあります。`ahc_debug` は基本のdebug定義の後、問題固有コードの前に置きます。
+- `ahc_v3` で従来版を展開できます。公式評価の全体例は `ahc_official`、接続部だけをv3に追加する場合は `ahc_official_bridge` です。接続部はv3の `Goal`・`BestOutput` に依存します。
 - 乱数生成器だけを使う場合: `rng`（別名 `RNG`）。`#define int long long` にも対応します。
 - ライブラリ: `dsu`、`digit_dp`、`calc_next` などファイル名と同じprefix。
-- 関数・クラス定義はsolve/mainの外側へ挿入します。全prefixの対応表は各テンプレート末尾にあります。
-- ライブラリ用スニペットは `#include` を含みません。テンプレートが読み込む `<bits/stdc++.h>` を利用します。テンプレートを使わない場合は、標準ヘッダーを先に読み込むか、必要な `.hpp` を直接includeしてください。元の `.hpp` には単独利用に必要なincludeを残しています。
+- 関数・クラス定義はsolve/mainの外側へ挿入します。全prefixの対応表はAtCoder・ICPC・AHC v3の各テンプレート末尾にあります。
+- ライブラリ用スニペットは `#include` を含みません。テンプレートが読み込む `<bits/stdc++.h>` を利用します。テンプレートを使わない場合は、標準ヘッダーを先に読み込むか、必要な `.hpp` を直接includeしてください。`algo/` のヘッダーは単独でも使えます。v4の探索用 `.hpp` は問題固有の定義を補って使う覚書です。
 - `comb` の前に `mod_pow`、`modint` の前に `mod_inv` / `mod_pow` を各1回だけ挿入します。
 - 定義は原本から生成します。スニペットファイルを直接編集する必要はありません。
 
 ## 更新と検証
+
+マクロ・基礎型・コンテナ・グリッドの原本は `templates/common_base.hpp.in` です。v4本体は `heuristic/v4/base.cpp.in` を編集します。スニペットは統合版だけを使用してください。`test_snippets.py` は統合版から展開したコードでもPhase 1〜3の例題を検証します。
 
 ```sh
 python3 tools/sync_templates.py
 python3 tools/sync_snippets.py
 python3 tools/sync_templates.py --check
 python3 tools/sync_snippets.py --check
+python3 tools/render_ahc_v4.py --base-only --check
+python3 tests/test_ahc_v4_phase1.py --base-only
+python3 tests/test_ahc_v4_phase2.py --base-only
+python3 tests/test_ahc_v4_phase3.py --base-only
 python3 tests/test_algo.py
 python3 tests/test_snippets.py
 python3 tests/test_templates.py
 python3 tests/test_rng.py
 python3 tests/test_official_score.py
 python3 tests/test_package.py
+g++ -std=c++20 -O2 tests/heuristic_test.cpp -o /tmp/annkake_heuristic_test
+/tmp/annkake_heuristic_test
 ```
 
 ## 公開用パッケージ
