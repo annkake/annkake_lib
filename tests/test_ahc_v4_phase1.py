@@ -110,7 +110,7 @@ def main():
         assert result.stdout == result.stderr == ''
         result = run(example_base(base) + '\n' + parts['best'] + BODY, local)
         assert result.stdout == 'ok\n'
-        assert result.stderr == ('++side = 1\n' if local else '')
+        assert result.stderr == ('[DEBUG] ++side = 1\n' if local else '')
         print('Phase 1: base + best', 'LOCAL' if local else 'release', 'OK')
     # 共通部品がALGOのintマクロ下でも使えることを確認する。
     common = (ROOT / 'templates/common_base.hpp.in').read_text()

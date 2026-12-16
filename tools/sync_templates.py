@@ -35,7 +35,8 @@ def main():
     common = (ROOT / 'templates/common_base.hpp.in').read_text().rstrip()
     # 既存の MOD1・MOD2・INF64 は int64_t。ll と異なる環境でも型を維持する。
     common = re.sub(r'^constexpr ll (?=MOD1\b|MOD2\b|INF64\b)', 'constexpr int64_t ', common, flags=re.M)
-    template = template.replace('@COMMON_BASE@', common)
+    debug = (ROOT / 'templates/common_debug.hpp.in').read_text().rstrip()
+    template = template.replace('@COMMON_BASE@', common).replace('@COMMON_DEBUG@', debug)
     updates = {ROOT / 'heuristic/v4/base.cpp': render_ahc_v4.render_base()}
     for name, kind in [('templates/atcoder.cpp', 'ALGO'),
                        ('templates/icpc.cpp', 'ICPC'),

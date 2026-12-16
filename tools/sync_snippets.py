@@ -16,7 +16,7 @@ V4_BASE = 'heuristic/v4/base.cpp'
 TEMPLATES = [
     ('templates/atcoder.cpp', ['atcoder', 'ma', 'm'], 'AtCoder用テンプレート（ACL使用）'),
     ('templates/icpc.cpp', ['icpc', 'ICPC'], 'ICPC用テンプレート（ACL不要）'),
-    (V4_BASE, ['ahc', 'mahc', 'ahc_v4'], 'AHC v4（Timer・RNG内蔵）'),
+    (V4_BASE, ['ahc', 'mahc', 'ahc_v4'], 'AHC v4（Timer・RNG・共通debug内蔵）'),
     ('heuristic/submit.cpp', ['ahc_v3'], 'AHC v3（従来の単一ファイル版）'),
     ('heuristic/official_submit.cpp', ['ahc_official'], 'AHC v3の公式スコア接続例（case Bの入出力は問題ごとに変更）'),
 ]
@@ -29,7 +29,6 @@ V4_HEADERS = [
     ('playout', '貪欲プレイアウトの覚書', ['topk']),
     ('multistart', '多スタートの覚書', []),
     ('sa', '焼きなまし・差分更新・undoの覚書', []),
-    ('debug', '詳細デバッグ（v4のdebug定義直後、LOCALのみ）', []),
 ]
 ALIASES = {
     'compress': ['Compress'], 'rle': ['runlength'], 'floyd': ['warshall'],

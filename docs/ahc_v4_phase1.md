@@ -11,6 +11,7 @@ AHC037で学んだ実装方法を、理解して改変できる短いコード�
 |---|---|---|
 | `heuristic/v4/base.cpp` | 単一ファイルの基本テンプレート | `ahc` / `mahc` / `ahc_v4` |
 | `heuristic/v4/base.cpp.in` | 基本テンプレートの原本 | — |
+| `templates/common_debug.hpp.in` | 共通debug（基本版に内蔵） | — |
 | `heuristic/v4/timer.hpp` | 単独Timer（基本版に内蔵） | `ahc_timer` |
 | `heuristic/rng.hpp` | 共通RNG原本 | `rng` / `RNG` |
 | `heuristic/v4/best.hpp` | 最良完成解管理 | `ahc_best` |
@@ -30,7 +31,7 @@ AHC037で学んだ実装方法を、理解して改変できる短いコード�
 - `endl` のマクロ置換は行わない。
 - `INF/INF64` は便宜的な番兵値であり、任意の問題の上界ではない。
 - `pq_min/pq_max` は通常の大小順で、独自の `operator<` を反転させると意味が逆になることに注意。
-- `debug(x)` はostreamで表示できる値用。LOCAL未定義時には式も評価しない。vector等の詳細表示には `ahc_debug` を使う。
+- ALGOと同じ基本マクロ・mint系を除く型エイリアスと[共通debug](templates.md#共通debug)を内蔵。`debug(x)` は変数名と値をstderrに出す。LOCAL未定義時には式も評価しない。
 - `<bits/stdc++.h>` を用いるGCC系C++20向け。ACLは必要な問題で別途読み込む。
 
 ## 検査の方針

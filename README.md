@@ -59,7 +59,7 @@ AtCoder用は `templates/atcoder.cpp`、ICPC用は `templates/icpc.cpp`、AHC v4
 - `atcoder`（`ma` / `m`）と `icpc`（`ICPC`）は64bitのint・混在整数比較・LOCAL時のLocalOutputを使います。
 - `ahc` / `mahc` / `ahc_v4` は軽量なv4です。intは32bit、chmin/chmaxは同一型で使い、LOCALでも解答はstdoutに出します。
 - v4の最良解は `chmax` / `chmin` と `move` で保存します。`ahc_best` は任意です。TimerとRNGは内蔵済みなので `ahc_timer` と `rng` は別のコードで単独利用するときだけ展開します。
-- v4の探索は問題固有の型・関数を補って使います。`ahc_beam` の前に `ahc_hash`、`ahc_playout` の前に `ahc_topk` を展開します。`ahc_multistart`、`ahc_sa` も必要に応じて追加できます。検査例は各探索内にあります。`ahc_debug` は基本のdebug定義の後、問題固有コードの前に置きます。
+- v4の探索は問題固有の型・関数を補って使います。`ahc_beam` の前に `ahc_hash`、`ahc_playout` の前に `ahc_topk` を展開します。`ahc_multistart`、`ahc_sa` も必要に応じて追加できます。検査例は各探索内にあります。
 - `ahc_v3` で従来版を展開できます。公式評価の全体例は `ahc_official`、接続部だけをv3に追加する場合は `ahc_official_bridge` です。接続部はv3の `Goal`・`BestOutput` に依存します。
 - 乱数生成器だけを使う場合: `rng`（別名 `RNG`）。`#define int long long` にも対応します。
 - ライブラリ: `dsu`、`digit_dp`、`calc_next` などファイル名と同じprefix。
@@ -68,9 +68,32 @@ AtCoder用は `templates/atcoder.cpp`、ICPC用は `templates/icpc.cpp`、AHC v4
 - `comb` の前に `mod_pow`、`modint` の前に `mod_inv` / `mod_pow` を各1回だけ挿入します。
 - 定義は原本から生成します。スニペットファイルを直接編集する必要はありません。
 
+## 共通debug
+
+AtCoder・ICPC・AHC v3/v4 は共通の `debug` を内蔵しています。追加用の `ahc_debug` は廃止しました。v4でも `vs`、`vb`、`vvb`、`vvvl`、`vld`、`vvP` などの型エイリアスを使えます。
+
+```cpp
+vl score{1, 20, -300};
+vvl board{{1, 20, -3}, {100, 2, 456}, {-99, 0, 8}};
+debug(score);
+debug(board);
+```
+
+`-DLOCAL` での標準エラー出力は次の形式です。
+
+```text
+[DEBUG] score = 1 20 -300
+[DEBUG] board =
+  1  20  -3
+100   2 456
+-99   0   8
+```
+
+`LOCAL` 未定義時は `debug(x)` と `AHC_DEBUG(enabled, x)` の引数を評価しません。常に表示するには `print_debug(x)` を使います。[複合型と配列の表示方法](docs/templates.md#共通debug) も参照してください。
+
 ## 更新と検証
 
-マクロ・基礎型・コンテナ・グリッドの原本は `templates/common_base.hpp.in` です。v4本体は `heuristic/v4/base.cpp.in` を編集します。スニペットは統合版だけを使用してください。`test_snippets.py` は統合版から展開したコードでもPhase 1〜3の例題を検証します。
+マクロ・基礎型・コンテナ・グリッドの原本は `templates/common_base.hpp.in`、debugの原本は `templates/common_debug.hpp.in` です。v4本体は `heuristic/v4/base.cpp.in` を編集します。スニペットは統合版だけを使用してください。`test_snippets.py` は統合版から展開したコードでもPhase 1〜3の例題を検証します。
 
 ```sh
 python3 tools/sync_templates.py
@@ -84,6 +107,7 @@ python3 tests/test_ahc_v4_phase3.py --base-only
 python3 tests/test_algo.py
 python3 tests/test_snippets.py
 python3 tests/test_templates.py
+python3 tests/test_common_debug.py
 python3 tests/test_rng.py
 python3 tests/test_official_score.py
 python3 tests/test_package.py

@@ -1,0 +1,103 @@
+{
+  "source": "user supplied ahc_v4_phase4",
+  "license": "No additional license specified. Repository CC0 scope unchanged.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "4de593b1be939c53149f0303f927057bda49bd9ac5accb8e9e3c71696ebf0019"
+    },
+    {
+      "path": "docs/ahc_coding_rules.md",
+      "sha256": "f81e72715deffc6aabe16f856e14f192bfbc68308fb51754c980ca4de10f8d5c"
+    },
+    {
+      "path": "docs/ahc_v4_phase1.md",
+      "sha256": "9cda245580a32ba0339db9b6ee99f1acf402fa3fd61288c9f97b1bcd94cc5602"
+    },
+    {
+      "path": "docs/ahc_v4_phase2.md",
+      "sha256": "7820d987b65a28e514aeedb79372079520524ad8ca0fc4c6729c4c5a07004b2e"
+    },
+    {
+      "path": "docs/ahc_v4_phase3.md",
+      "sha256": "ca6ea84ba992e4f1eb14a037a6107808a57763d2ddc56a6433514a5a55c01104"
+    },
+    {
+      "path": "heuristic/rng.hpp",
+      "sha256": "26a26772ac3b2ad999f7cc698c7d66cb70da56190e75cc9fb96b2f9b6b8a4314"
+    },
+    {
+      "path": "heuristic/v4/base.cpp",
+      "sha256": "da0df6971739591ec0a11b120b9fafd86cbc800c21880f102fd2e4a5efe349b1"
+    },
+    {
+      "path": "heuristic/v4/base.cpp.in",
+      "sha256": "cc061f2d4a29dcf4f22786993a8d7e510e7e2071cb865264246478cdcdbc6100"
+    },
+    {
+      "path": "heuristic/v4/beam.hpp",
+      "sha256": "db0c54a095841b47a79c2b70023a3bf12fe872c7d9e521b7052da42cbf414370"
+    },
+    {
+      "path": "heuristic/v4/best.hpp",
+      "sha256": "cf041051ff56d3069bdbaed80157b9b06610f6227127e369ebd9b96a6845adca"
+    },
+    {
+      "path": "heuristic/v4/debug.hpp",
+      "sha256": "d56a30b78f8a1ab15fed3e83db7c325a92263f97614f803e60ba3a755009414d"
+    },
+    {
+      "path": "heuristic/v4/hash.hpp",
+      "sha256": "f715461993e6d650412d314045557e9842c405a932ab083e607aef3493c839c9"
+    },
+    {
+      "path": "heuristic/v4/multistart.hpp",
+      "sha256": "70a2f8fb441a5259763607aa3e22e87d4760e88b5db8e577e4ab5a413f0cbdcd"
+    },
+    {
+      "path": "heuristic/v4/playout.hpp",
+      "sha256": "a414b4b64e65461dd9446c044de7ea3079999bb23b7dccd60c717a7d60aae741"
+    },
+    {
+      "path": "heuristic/v4/sa.hpp",
+      "sha256": "648d845050659615230d1c7ce16e5d152bb71675b6f346487c1ddaae7901b75b"
+    },
+    {
+      "path": "heuristic/v4/timer.hpp",
+      "sha256": "5aa6c760478e48a5c4c73b25d285b3cbfe64b881bfb896d2bb552ab16be14abd"
+    },
+    {
+      "path": "heuristic/v4/topk.hpp",
+      "sha256": "2feb86f246ba96793b7726ece2558bd06f1bd23d9c4d55553e014c68f4b613a3"
+    },
+    {
+      "path": "snippets/ahc_v4.code-snippets",
+      "sha256": "ba537f91669dd0aeee62dcc79fa56bccc73dba9bd38c55e98e43ad8cd54a2055"
+    },
+    {
+      "path": "templates/common_base.hpp.in",
+      "sha256": "afc93766057ad4be1c141244d00790c79d9dc26c7fdd10098d688113fae87f60"
+    },
+    {
+      "path": "tests/test_ahc_v4_phase1.py",
+      "sha256": "3bcda155af277a42732d7e21515c48ff89d03f6f20b8a324396708789a23d26a"
+    },
+    {
+      "path": "tests/test_ahc_v4_phase2.py",
+      "sha256": "cd5863f4eacdcc8b643361241d19ccdc19d6072860b144f466e89d205919a8b9"
+    },
+    {
+      "path": "tests/test_ahc_v4_phase3.py",
+      "sha256": "232d7edab8ec4708b276daecb57d6ad1130110379b51c42d04533c17734bf570"
+    },
+    {
+      "path": "tools/render_ahc_v4.py",
+      "sha256": "ca3f32d0c7db273e5db3fa467c759e9516eb5dc9fc0b542caf6a49c819ef2a10"
+    }
+  ],
+  "notes": [
+    "Hashes refer to the input files before integration.",
+    "heuristic/rng.hpp matched the existing source and was not replaced.",
+    "Standalone snippets were used for comparison only. Generate snippets/cpp.code-snippets with tools/sync_snippets.py."
+  ]
+}

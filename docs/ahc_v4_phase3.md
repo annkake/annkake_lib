@@ -5,7 +5,7 @@
 | prefix | 内容 | 依存 |
 |---|---|---|
 | `ahc_sa` | 焼きなまし・温度・差分更新・undo・最良解保存 | State, Move, Answer, 下記の関数 |
-| `ahc_debug` | pair, tuple, vector, set, map, 独自structの表示 | ahc_v4のdebug |
+| `ahc` / `mahc` / `ahc_v4` | 共通debugを含む基本テンプレート | 追加展開不要 |
 
 ## 焼きなまし
 
@@ -31,7 +31,7 @@ T0/T1は正の有限値（通常T0>=T1）。評価値の悪化量に合わせる
 
 ## 詳細debug
 
-`ahc_debug` は基本の `debug(x)` をLOCAL時のみ拡張する。baseの直後、問題固有コードの前に展開する。stdoutは変更しない。非LOCALでは引数も評価しない。
+[共通debug](templates.md#共通debug) は基本テンプレートに内蔵。`debug(x)` はLOCAL時に変数名と値をstderrに出す。stdoutは変更しない。非LOCALでは引数も評価しない。
 
 ```cpp
 struct State {
@@ -39,10 +39,12 @@ struct State {
     double eval;
     auto debug_fields() const { return tie(board, eval); } // 表示用なので参照可
 };
-// debug(state); debug(board); debug(make_tuple(i,j,eval));
+State state{{1, 20}, 3.5};
+debug(state);       // [DEBUG] state = ({1, 20}, 3.5)
+debug(state.board); // [DEBUG] state.board = 1 20
 ```
 
-optional・variant・priority_queue等の専用表示は省略。未対応型は`<unprintable>`を表示する。
+optional・variantにも対応。priority_queueの中身を表示するには、コピーを取り、要素をvectorなどに移して表示する。
 
 ## テスト
 

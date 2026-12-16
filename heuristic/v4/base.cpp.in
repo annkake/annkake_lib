@@ -28,14 +28,8 @@ template<class T> bool chmax(T& x, const T& y) {
     return false;
 }
 
-// ostreamで表示できる値だけ。LOCALでもstdoutは解答専用。
-#ifdef LOCAL
-#define debug(x) do { cerr << #x << " = " << (x) << '\n'; } while (false)
-#define AHC_DEBUG(enabled, x) do { if (enabled) debug(x); } while (false)
-#else
-#define debug(x) do {} while (false)
-#define AHC_DEBUG(enabled, x) do {} while (false)
-#endif
+// BEGIN GENERATED COMMON DEBUG
+// END GENERATED COMMON DEBUG
 
 // BEGIN GENERATED TIMER
 // END GENERATED TIMER

@@ -1,5 +1,5 @@
 // 参照URL: https://github.com/annkake/annkake_lib
-// ALGO/AHC共有候補。整数型・比較・出力の方針は別管理。
+// ALGO・ICPC・AHC共通。整数型・比較・出力の方針は別管理。
 using ll = long long;
 using ull = unsigned long long;
 using P = pair<int, int>;
@@ -9,6 +9,19 @@ using vl = vc<int>;
 using vvl = vv<int>;
 using vP = vc<P>;
 using ld = long double;
+using bl = bool;
+using vvvl = vv<vl>;
+using vvvvl = vv<vvl>;
+using vs = vc<string>;
+using vvs = vv<string>;
+using vb = vc<bl>;
+using vvb = vv<bl>;
+using vvvb = vv<vb>;
+using vld = vc<ld>;
+using vvld = vv<ld>;
+using vvvld = vv<vld>;
+using vvP = vc<vP>;
+using vvvP = vv<vP>;
 constexpr ll MOD1 = 1000000007, MOD2 = 998244353;
 constexpr int INF = sizeof(int) >= 8 ? static_cast<int>(2'000'000'000'000'000'000LL) : (1 << 30);
 constexpr ll INF64 = 1LL << 60;

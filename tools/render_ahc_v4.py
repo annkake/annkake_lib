@@ -15,6 +15,7 @@ def strip_header(source):
 def render_base():
     source = (V4 / 'base.cpp.in').read_text()
     for key, path in [('COMMON BASE', ROOT / 'templates/common_base.hpp.in'),
+                      ('COMMON DEBUG', ROOT / 'templates/common_debug.hpp.in'),
                       ('TIMER', V4 / 'timer.hpp'), ('RNG', ROOT / 'heuristic/rng.hpp')]:
         start = f'// BEGIN GENERATED {key}\n'
         end = f'// END GENERATED {key}\n'

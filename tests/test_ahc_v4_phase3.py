@@ -69,19 +69,19 @@ int main() {
 
 
 def main():
-    base, parts = sources('sa', 'debug')
+    base, parts = sources('sa')
     sa = parts['sa']
     # 例題に合わせ、コメントの重い検査を有効化して動作を確認する。
     for expr in ['auto before = debug_snapshot(state);', 'assert(is_legal_move(state, *m));',
                  'assert(state.eval == calc_eval(state));', 'assert(debug_snapshot(state) == before);']:
         assert '// ' + expr in sa
         sa = sa.replace('// ' + expr, expr)
-    source = example_base(base) + parts['debug'] + FIXTURE + sa + TEST
+    source = example_base(base) + FIXTURE + sa + TEST
     for local in (False, True):
         result = run(source, local)
         assert result.stdout == 'ok\n'
-        expected = ('++side = 1\nExample{} = (9, {(1, 2), (3, 4)})\n'
-                    '(vector<vector<int>>{{1,2},{3}}) = {{1, 2}, {3}}\n')
+        expected = ('[DEBUG] ++side = 1\n[DEBUG] Example{} = (9, {(1, 2), (3, 4)})\n'
+                    '[DEBUG] (vector<vector<int>>{{1,2},{3}}) =\n1 2\n3\n')
         assert result.stderr == (expected if local else ''), result.stderr
         print('Phase 3:', 'LOCAL' if local else 'release', 'OK')
 

@@ -5,7 +5,7 @@ using namespace std;
 
 // BEGIN GENERATED COMMON BASE
 // 参照URL: https://github.com/annkake/annkake_lib
-// ALGO/AHC共有候補。整数型・比較・出力の方針は別管理。
+// ALGO・ICPC・AHC共通。整数型・比較・出力の方針は別管理。
 using ll = long long;
 using ull = unsigned long long;
 using P = pair<int, int>;
@@ -15,6 +15,19 @@ using vl = vc<int>;
 using vvl = vv<int>;
 using vP = vc<P>;
 using ld = long double;
+using bl = bool;
+using vvvl = vv<vl>;
+using vvvvl = vv<vvl>;
+using vs = vc<string>;
+using vvs = vv<string>;
+using vb = vc<bl>;
+using vvb = vv<bl>;
+using vvvb = vv<vb>;
+using vld = vc<ld>;
+using vvld = vv<ld>;
+using vvvld = vv<vld>;
+using vvP = vc<vP>;
+using vvvP = vv<vP>;
 constexpr ll MOD1 = 1000000007, MOD2 = 998244353;
 constexpr int INF = sizeof(int) >= 8 ? static_cast<int>(2'000'000'000'000'000'000LL) : (1 << 30);
 constexpr ll INF64 = 1LL << 60;
@@ -76,14 +89,115 @@ template<class T> bool chmax(T& x, const T& y) {
     return false;
 }
 
-// ostreamで表示できる値だけ。LOCALでもstdoutは解答専用。
+// BEGIN GENERATED COMMON DEBUG
+// 参照URL: https://github.com/annkake/annkake_lib
+// ALGO / AHC 共通。標準ヘッダーの後に展開する。stdoutは変更しない。
+namespace debug_detail {
+template<class T> struct SeqDepth : std::integral_constant<unsigned, 0> {};
+template<class T, class A> struct SeqDepth<std::vector<T,A>>
+    : std::integral_constant<unsigned, 1 + SeqDepth<T>::value> {};
+template<class T, std::size_t N> struct SeqDepth<std::array<T,N>>
+    : std::integral_constant<unsigned, 1 + SeqDepth<T>::value> {};
+template<class T, std::size_t N> struct SeqDepth<T[N]>
+    : std::integral_constant<unsigned, std::is_same_v<std::remove_cv_t<T>, char> ? 0 : 1 + SeqDepth<T>::value> {};
+template<class T> constexpr auto depth = SeqDepth<std::remove_cvref_t<T>>::value;
+
+template<class T> struct IsOptional : std::false_type {};
+template<class T> struct IsOptional<std::optional<T>> : std::true_type {};
+template<class T> struct IsVariant : std::false_type {};
+template<class... T> struct IsVariant<std::variant<T...>> : std::true_type {};
+
+// 複合型の要素も再帰表示する（matrixのセルにも使う）。
+template<class T> void print_value(std::ostream& os, const T& x) {
+    using V = std::remove_cvref_t<T>;
+    if constexpr (requires { x.val(); }) print_value(os, x.val());
+    else if constexpr (std::is_convertible_v<const T&, std::string_view>) os << std::string_view(x);
+    else if constexpr (requires { x.debug_fields(); }) print_value(os, x.debug_fields());
+    else if constexpr (IsOptional<V>::value) {
+        if (x) { os << "some("; print_value(os, *x); os << ')'; }
+        else os << "nullopt";
+    } else if constexpr (IsVariant<V>::value) {
+        os << "variant#" << x.index() << '(';
+        std::visit([&](const auto& a) { print_value(os, a); }, x);
+        os << ')';
+    } else if constexpr (depth<T> == 0 && requires { std::tuple_size<V>::value; }) {
+        os << '(';
+        bool first = true;
+        std::apply([&](const auto&... a) {
+            ((os << (first ? "" : ", "), first = false, print_value(os, a)), ...);
+        }, x);
+        os << ')';
+    } else if constexpr (requires { std::begin(x); std::end(x); }) {
+        os << '{';
+        bool first = true;
+        for (const auto& a : x) {
+            if (!first) os << ", ";
+            first = false;
+            print_value(os, a);
+        }
+        os << '}';
+    } else if constexpr (requires { os << x; }) os << x;
+    else os << "<表示不可: debug_fields() または operator<< が必要>";
+}
+
+template<class T> void print_sequence(std::ostream& os, const T& x) {
+    bool first = true;
+    for (const auto& a : x) {
+        if (!first) os << ' ';
+        first = false;
+        print_value(os, a);
+    }
+    os << '\n';
+}
+
+template<class T> void print_matrix(std::ostream& os, const T& x) {
+    std::vector<std::vector<std::string>> cells;
+    std::size_t width = 0;
+    for (const auto& row : x) {
+        auto& dst = cells.emplace_back();
+        for (const auto& a : row) {
+            std::ostringstream ss;
+            ss.flags(os.flags()); ss.precision(os.precision()); ss.imbue(os.getloc());
+            print_value(ss, a);
+            dst.push_back(ss.str());
+            width = std::max(width, dst.back().size());
+        }
+    }
+    for (const auto& row : cells) {
+        bool first = true;
+        for (const auto& cell : row) {
+            if (!first) os << ' ';
+            first = false;
+            os << std::string(width - cell.size(), ' ') << cell;
+        }
+        os << '\n';
+    }
+}
+} // namespace debug_detail
+
+// 従来の呼び出し方も維持する。
+template<class T> void debug_print_value(std::ostream& os, const T& x) {
+    debug_detail::print_value(os, x);
+}
+template<class T> void print_debug(const T& x, std::ostream& os = std::cerr) {
+    if constexpr (debug_detail::depth<T> == 1) debug_detail::print_sequence(os, x);
+    else if constexpr (debug_detail::depth<T> == 2) debug_detail::print_matrix(os, x);
+    else { debug_print_value(os, x); os << '\n'; }
+}
+template<class T> void debug_named(const char* name, const T& x) {
+    std::cerr << "[DEBUG] " << name << " =";
+    if constexpr (debug_detail::depth<T> == 2) std::cerr << '\n';
+    else std::cerr << ' ';
+    print_debug(x);
+}
 #ifdef LOCAL
-#define debug(x) do { cerr << #x << " = " << (x) << '\n'; } while (false)
-#define AHC_DEBUG(enabled, x) do { if (enabled) debug(x); } while (false)
+#define debug(expr) do { debug_named(#expr, (expr)); } while (false)
+#define AHC_DEBUG(enabled, expr) do { if (enabled) { debug(expr); } } while (false)
 #else
-#define debug(x) do {} while (false)
-#define AHC_DEBUG(enabled, x) do {} while (false)
+#define debug(expr) do {} while (false)
+#define AHC_DEBUG(enabled, expr) do {} while (false)
 #endif
+// END GENERATED COMMON DEBUG
 
 // BEGIN GENERATED TIMER
 // 参照URL: https://github.com/annkake/annkake_lib

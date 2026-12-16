@@ -68,3 +68,7 @@ Notesは `../.local/notes/`、参考資料は `../.local/reference/` に移し�
 `heuristic/v4/`、`templates/common_base.hpp.in`、生成ツール、テスト、解説・コーディング規約と統合版スニペットは公開用ZIPの収録対象です。
 乱数生成器は提供版と一致した既存の `heuristic/rng.hpp` を使用しています。単独配布用JSONは照合のみに使いました。
 提供物の個別の許諾・第三者由来の部分は未確認です。今回の統合でCC0の適用範囲は拡大せず、生成物にも各原本の扱いを引き継ぎます。
+
+## 共通debug
+
+`templates/common_debug.hpp.in` は提供された `ahc_debug_update` の同名ファイルを使用しています。`aliases.in` にある型エイリアスは `templates/common_base.hpp.in` に移しました。共通原本と生成物に対するライセンスの扱いは従来のテンプレートと同じです。

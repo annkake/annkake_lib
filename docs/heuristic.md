@@ -86,15 +86,17 @@ constexpr double TIME_LIMIT = 1.90;
 
 ## 3. print_debugで何が出せる？
 
-`debug(x)` / `AHC_DEBUG(enabled, x)` は `-DLOCAL` 指定時のみ有効です。サンプルの main は LOCAL 時に `LocalOutput` を生成し、通常終了後に `[cerr]`、`[cout]` の順で元の標準エラーへまとめて表示します。LOCAL 未指定時は通常の stdout/stderr を使用します。`endl` の改行文字列への置き換えも LOCAL 時のみです。出力分離の詳細は [ALGO側のREADME](templates.md) を参照してください。
+`debug(x)` / `AHC_DEBUG(enabled, x)` は `-DLOCAL` 指定時のみ有効です。サンプルの main は LOCAL 時に `LocalOutput` を生成し、通常終了後に `[cerr]`、`[cout]` の順で元の標準エラーへまとめて表示します。LOCAL 未指定時は通常の stdout/stderr を使用します。`endl` の改行文字列への置き換えも LOCAL 時のみです。出力分離と[共通debugの表示例](templates.md#共通debug)も参照してください。
 
 | 型 | 対応 | 表示例 |
 |---|---|---|
 | 数値・bool・文字列 | ○ | `42`, `1`, `abc` |
 | `pair` | ○ | `(1, 2)` |
-| `tuple` / `array` | ○ | `(1, 2, 3)` |
-| `vector`, `set`, `map`, `unordered_map` | ○ | `{(1, 5), (2, 9)}` |
-| `vector<vector<int>>` など多重コンテナ | ○ | `{{1, 2}, {3, 4}}` |
+| `tuple` | ○ | `(1, 2, 3)` |
+| 一次元の `vector` / `array` / C配列 | ○ | `1 2 3` |
+| 二次元配列 | ○ | 全要素を右揃えし、行ごとに改行 |
+| `set`, `map`, `unordered_map` | ○ | `{(1, 5), (2, 9)}` |
+| 三次元以上の配列や構造体の中の配列 | ○ | `{{1, 2}, {3, 4}}` |
 | `optional` | ○ | `some(10)` / `nullopt` |
 | `variant` | ○ | `variant#1(10)` |
 | 独自の `struct` / `class` | **○（設定が必要）** | `debug_fields()` を実装する |

@@ -222,7 +222,7 @@ int main(){
 // 通常は一覧の先頭prefixを使う。括弧内は別名。
 // atcoder (ma, m)                : AtCoder用テンプレート（ACL使用）
 // icpc (ICPC)                    : ICPC用テンプレート（ACL不要）
-// ahc (mahc, ahc_v4)             : AHC v4（Timer・RNG内蔵）
+// ahc (mahc, ahc_v4)             : AHC v4（Timer・RNG・共通debug内蔵）
 // ahc_v3                         : AHC v3（従来の単一ファイル版）
 // ahc_official                   : AHC v3の公式スコア接続例（case Bの入出力は問題ごとに変更）
 // bit                            : 0始まりのFenwick木による加算と区間和。
@@ -268,5 +268,4 @@ int main(){
 // ahc_playout                    : 貪欲プレイアウトの覚書 / 先に: ahc_topk
 // ahc_multistart                 : 多スタートの覚書
 // ahc_sa                         : 焼きなまし・差分更新・undoの覚書
-// ahc_debug                      : 詳細デバッグ（v4のdebug定義直後、LOCALのみ）
 // END GENERATED SNIPPET INDEX

@@ -25,7 +25,7 @@ def main():
     assert snippets['base']['prefix'] == ['ahc', 'mahc', 'ahc_v4']
     assert snippets['submit']['prefix'] == 'ahc_v3'
     assert 'ahc_v3' in snippets['official_bridge']['description']
-    for name in ['timer', 'best', 'hash', 'topk', 'beam', 'playout', 'multistart', 'sa', 'debug']:
+    for name in ['timer', 'best', 'hash', 'topk', 'beam', 'playout', 'multistart', 'sa']:
         assert snippets[name]['prefix'] == 'ahc_' + name
     for name, dep in [('beam', 'ahc_hash'), ('playout', 'ahc_topk')]:
         assert '先に: ' + dep in snippets[name]['description']
@@ -55,7 +55,10 @@ def main():
             assert not re.search(r'^\s*#\s*include\b', source, re.M), path
         assert source == expected, path
         sources[path] = (source, dependencies)
+    assert 'ahc_debug' not in prefixes
+    debug = (ROOT / 'templates/common_debug.hpp.in').read_text()
     for path, _, _ in builder.TEMPLATES:
+        assert sources[path][0].count(debug) == 1, path
         assert (builder.BEGIN in sources[path][0]) == (path != builder.V4_BASE)
     for text in [r'cout << "\n";', 'a\\', '${x} and $0', '}']:
         assert decode(builder.encode_line(text)) == text
